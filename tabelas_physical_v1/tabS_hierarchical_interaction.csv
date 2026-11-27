@@ -1,0 +1,5 @@
+analysis,season,term,estimate,se,ci_low,ci_high,p,n_cells,n_cities,status,model
+hierarchical_strata_season,DJF,urban - periurban,-110.2504369547005,15.909144255182625,-141.43178671971074,-79.06908718969026,4.208280424225215e-12,14803,356,fallback_gee_after_mixedlm_failed:singular_random_intercept,GEE_exchangeable_city_fallback
+hierarchical_strata_season,MAM,urban - periurban,-4.348443611096343,11.520817480203442,-26.928830944754587,18.2319437225619,0.7058449518368665,14803,356,fallback_gee_after_mixedlm_failed:singular_random_intercept,GEE_exchangeable_city_fallback
+hierarchical_strata_season,JJA,urban - periurban,-8.927454789609484,10.021601123771413,-28.569432059627587,10.714522480408618,0.3730250972273542,14803,356,fallback_gee_after_mixedlm_failed:singular_random_intercept,GEE_exchangeable_city_fallback
+hierarchical_strata_season,SON,urban - periurban,26.644992040766013,12.486804949496916,2.1713040577755685,51.118680023756454,0.032854908693950094,14803,356,fallback_gee_after_mixedlm_failed:singular_random_intercept,GEE_exchangeable_city_fallback

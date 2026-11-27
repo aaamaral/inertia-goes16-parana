@@ -1,0 +1,5 @@
+case_id,case_type,albedo,delta_t,t_max_solar,t_min_solar,lat_deg,doy,transmittance,solar_constant,omega_d,expected_P,expected_unit,manual_precision,source_equation,notes
+nominal_01,nominal,0.20,15.0,14.0,6.0,-23.42,15,0.75,1367.0,0.00007272,2270.414070088416,J m^-2 K^-1 s^-1/2,1e-9,"Liu et al. (2015), Eqs. 1-9","Caso nominal no domínio interno"
+near_limit_01,near_limit,0.20,15.0,14.9,6.0,-23.42,15,0.75,1367.0,0.00007272,4131.041044984611,J m^-2 K^-1 s^-1/2,1e-9,"Liu et al. (2015), Eqs. 1-9","Próximo de tan(omega_0*t_max)=1; b=18.5142441052"
+phase_01,phase_pair,0.20,15.0,13.0,6.0,-23.42,15,0.75,1367.0,0.00007272,712.443865202195,J m^-2 K^-1 s^-1/2,1e-9,"Liu et al. (2015), Eqs. 1-9","Par de fase; somente t_max difere"
+phase_02,phase_pair,0.20,15.0,14.0,6.0,-23.42,15,0.75,1367.0,0.00007272,2270.414070088416,J m^-2 K^-1 s^-1/2,1e-9,"Liu et al. (2015), Eqs. 1-9","Par de fase; somente t_max difere"

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and the Zenodo data record."
+title: "Effective thermal inertia along the urban-surroundings gradient (GOES-16, Paraná, Brazil): analysis code"
+type: software
+license: MIT
+repository-code: "https://github.com/aaamaral/inertia-goes16-parana"
+version: "1.0.0"
+date-released: "2026-12-01"
+authors:
+  - family-names: "Amaral"
+    given-names: "Adriano Araújo do"
+    affiliation: "Universidade Estadual do Centro-Oeste (UNICENTRO), Guarapuava, Brazil"
+    orcid: "https://orcid.org/0009-0001-9427-447X"
+  - family-names: "Andrade"
+    given-names: "Aparecido Ribeiro de"
+    affiliation: "Universidade Estadual do Centro-Oeste (UNICENTRO), Guarapuava, Brazil"
+    orcid: "https://orcid.org/0000-0002-0660-0264"
+keywords:
+  - thermal inertia
+  - land surface temperature
+  - GOES-16
+  - diurnal temperature cycle
+  - urban heat island
+  - crop phenology

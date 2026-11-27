@@ -1,0 +1,17 @@
+season,reason,n_city_month,n_cities,n_months
+DJF,paired,368,45,10
+DJF,urban_missing,2947,327,10
+DJF,surroundings_missing,0,0,0
+DJF,response_missing,0,0,0
+MAM,paired,378,45,9
+MAM,urban_missing,2757,320,9
+MAM,surroundings_missing,0,0,0
+MAM,response_missing,0,0,0
+JJA,paired,395,45,9
+JJA,urban_missing,2786,314,9
+JJA,surroundings_missing,0,0,0
+JJA,response_missing,0,0,0
+SON,paired,418,45,11
+SON,urban_missing,3195,328,11
+SON,surroundings_missing,0,0,0
+SON,response_missing,0,0,0

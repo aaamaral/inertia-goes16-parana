@@ -1,0 +1,3 @@
+# Keep result tables byte-identical: their SHA-256 are checked by the scripts.
+*.csv -text
+*.json -text

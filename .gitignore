@@ -1,0 +1,15 @@
+# Data come from the Zenodo archive (unzip at the repository root)
+dados/
+banco/
+geometry/
+figuras_physical_v1/
+repro/
+figs/
+tabelas/
+figuras/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.pytest_cache/

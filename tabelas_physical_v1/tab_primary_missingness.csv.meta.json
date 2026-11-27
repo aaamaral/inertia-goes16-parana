@@ -1,0 +1,8 @@
+{
+  "command": "python scripts/run_paired_analysis.py --dataset \"dados\\dataset_modelagem_physical_v1.parquet\" --domain-manifest \"tabelas_physical_v1\\inversion_domain_manifest.csv\" --table-dir \"tabelas_physical_v1\" --seed 42",
+  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
+  "output_sha256": "905ed2e417aca4d6d42d60a5c36d47a840ee7cdd2ef18bf13fc88e676a108dc0",
+  "seed": 42,
+  "timestamp_utc": "2026-07-29T19:55:20.404717Z"
+}

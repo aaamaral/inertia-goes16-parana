@@ -1,0 +1,154 @@
+{
+  "code_sha256": "454b20c5ed0e093a43c5585e93a6d6310f95d48dbb12ffa37167abc2c55223d4",
+  "command": "python scripts/run_contrast_prediction.py --dataset \"dados\\dataset_modelagem_physical_v1.parquet\" --domain-manifest \"tabelas_physical_v1\\inversion_domain_manifest.csv\" --table-dir \"tabelas_physical_v1\" --seed 42 --overwrite-physical-v1",
+  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
+  "gate_reasons": "all_pass",
+  "gate_status": "PASS",
+  "metric_definitions": {
+    "MAE": "MAE OOF do modelo",
+    "R2": "R2 OOF do modelo",
+    "delta_r2": "R2_combined - R2_calendar",
+    "mae_gain": "MAE_calendar - MAE_combined",
+    "mae_reduction": "(MAE_calendar - MAE_combined) / MAE_calendar; 0.2147 = 21.47%"
+  },
+  "missingness": {
+    "biophysics": {
+      "n_excluded_predictor": 0,
+      "n_excluded_response": 0,
+      "n_input": 1559,
+      "n_used": 1559,
+      "predictor_policy": "train_fold_median_no_global_fit",
+      "variables": {
+        "agri_pland_desenvolvimento": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "agri_pland_emergencia": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "agri_pland_maturacao": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "agri_pland_palhada": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "agri_pland_solo_nu": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "frac_agropecuaria": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "frac_agua": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "frac_floresta": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "frac_outros": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "optram": {
+          "n_missing": 135,
+          "policy": "train_fold_median"
+        }
+      }
+    },
+    "calendar": {
+      "n_excluded_predictor": 0,
+      "n_excluded_response": 0,
+      "n_input": 1559,
+      "n_used": 1559,
+      "predictor_policy": "train_fold_median_no_global_fit",
+      "variables": {
+        "month_cos": {
+          "n_missing": 0,
+          "policy": "deterministic_from_month"
+        },
+        "month_sin": {
+          "n_missing": 0,
+          "policy": "deterministic_from_month"
+        },
+        "year": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        }
+      }
+    },
+    "combined": {
+      "n_excluded_predictor": 0,
+      "n_excluded_response": 0,
+      "n_input": 1559,
+      "n_used": 1559,
+      "predictor_policy": "train_fold_median_no_global_fit",
+      "variables": {
+        "agri_pland_desenvolvimento": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "agri_pland_emergencia": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "agri_pland_maturacao": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "agri_pland_palhada": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "agri_pland_solo_nu": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "frac_agropecuaria": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "frac_agua": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "frac_floresta": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "frac_outros": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        },
+        "month_cos": {
+          "n_missing": 0,
+          "policy": "deterministic_from_month"
+        },
+        "month_sin": {
+          "n_missing": 0,
+          "policy": "deterministic_from_month"
+        },
+        "optram": {
+          "n_missing": 135,
+          "policy": "train_fold_median"
+        },
+        "year": {
+          "n_missing": 0,
+          "policy": "train_fold_median"
+        }
+      }
+    }
+  },
+  "n_resamples": 10000,
+  "output_sha256": "4b5de6bd7dae903053c05c70ca2ef9dd5625945dee99e9441b535fe7ab2ea167",
+  "paired_analysis_seed": 42,
+  "paired_contrasts_sha256": "e172c5d4b78aa506563861a87a42d4e8b9254f88f92369ae62d2a1d26b766d7c",
+  "seed": 42,
+  "timestamp_utc": "2026-07-29T23:51:53.225596Z"
+}

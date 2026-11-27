@@ -1,0 +1,16 @@
+{
+  "code_sha256": "4f456943432d09fb578eb342f9721325b85cb8452a3e6f93a3f12d9a44eac85e",
+  "command": "python scripts/validate_p_era5.py --dataset \"dados\\dataset_modelagem_physical_v1.parquet\" --domain-manifest \"tabelas_physical_v1\\inversion_domain_manifest.csv\" --table-dir \"tabelas_physical_v1\" --overwrite-physical-v1",
+  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
+  "era5_sha256": "4b593f9c6f441670daa7a7570272b3566f17580d00700b9feaee9b2851929072",
+  "evidence_type": "indirect_convergent",
+  "output_sha256": "16f215f586a920a7b1d756818d009bbd68d5e02b6ba7f2119b43b8c1000433b3",
+  "timestamp_utc": "2026-07-30T00:50:58.069989Z",
+  "unit_aggregation": {
+    "era5": "mean daily soil_water_layer1 per city-month",
+    "global_temporal_season_dose": "city-month",
+    "physical": "median P across approved pixels per city-month",
+    "spatial": "mean across matched months per city"
+  }
+}

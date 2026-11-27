@@ -1,0 +1,51 @@
+{
+  "code_sha256": "1ba3dbf63af2dde4ce3b882d2aea1bd137ad86ce809fb3e7782d09d57a9d352a",
+  "command": "python \"scripts\\run_physical_uncertainty.py\" --dtc \"dados\\dtc_pixel_mes_physical_v1.parquet\" --domain-manifest \"tabelas_physical_v1\\inversion_domain_manifest.csv\" --pairs \"tabelas_physical_v1\\tab_primary_paired_contrasts.csv\" --table-dir \"tabelas_physical_v1\" --draws 2000 --seed 42 --overwrite-physical-v1",
+  "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
+  "draws": 2000,
+  "dtc_sha256": "8d432057ad9655bd21c5b608aed187e8b88557e9b0af8afed7190fb73e6d8b94",
+  "invalid_pixel_draw_fraction": 0.0,
+  "invalid_pixel_draws": 0,
+  "n_cities": 45,
+  "n_draws": 2000,
+  "n_pairs": 1559,
+  "n_pixels": 128645,
+  "output_sha256": "ecae6098257d0550d6371761c3e738197f5730cdcda867fc6a0152dcba75a61a",
+  "paired_contrasts_sha256": "e172c5d4b78aa506563861a87a42d4e8b9254f88f92369ae62d2a1d26b766d7c",
+  "rng": {
+    "bit_generator": "PCG64",
+    "root_seed": 42,
+    "streams": [
+      {
+        "name": "albedo",
+        "stream_id": 101
+      },
+      {
+        "name": "temperature_min",
+        "stream_id": 102
+      },
+      {
+        "name": "temperature_max",
+        "stream_id": 103
+      },
+      {
+        "name": "t_min",
+        "stream_id": 104
+      },
+      {
+        "name": "t_max",
+        "stream_id": 105
+      }
+    ]
+  },
+  "seed": 42,
+  "synthetic_gate_status": "PASS",
+  "synthetic_median_relative_error_pct": 0.690304364634637,
+  "synthetic_p95_relative_error_pct": 3.9786993595674423,
+  "synthetic_replicas": 1000,
+  "tau0": 0.75,
+  "timestamp_utc": "2026-07-30T19:23:13.416081Z",
+  "total_pixel_draws": 257290000,
+  "transmittance_treatment": "fixed_normalization",
+  "uncertainty_model_version": "physical_uncertainty_v2_fixed_tau"
+}
