@@ -6,7 +6,7 @@ Code accompanying the article:
 
 The pipeline fits the GOT01 diurnal temperature cycle model (Göttsche & Olesen, 2001) to the 24 monthly mean hourly values of GOES-16 ABI land surface temperature, per pixel and month, for 357 cities of Paraná (Oct 2021 – Dec 2024). It then applies the full Liu et al. (2015) / Xue & Cracknell (1995) phase-based inversion, with ABI albedo from the same pixel, to obtain an effective thermal inertia index *P* (TIU, J m⁻² K⁻¹ s⁻¹ᐟ²). The analysis compares urban and surrounding pixels by season and tests whether landscape composition and crop phenological stages add predictive skill beyond the calendar.
 
-The data needed to reproduce every table and figure are archived separately on Zenodo: **[DATA DOI — to be filled]**.
+The data needed to reproduce every table and figure are archived separately on Zenodo: [doi:10.5281/zenodo.24574172](https://doi.org/10.5281/zenodo.24574172).
 
 ## Repository layout
 

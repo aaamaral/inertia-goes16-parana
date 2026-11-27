@@ -11,10 +11,10 @@ authors:
     given-names: "Adriano Araújo do"
     affiliation: "Universidade Estadual do Centro-Oeste (UNICENTRO), Guarapuava, Brazil"
     orcid: "https://orcid.org/0009-0001-9427-447X"
-  - family-names: "Andrade"
-    given-names: "Aparecido Ribeiro de"
-    affiliation: "Universidade Estadual do Centro-Oeste (UNICENTRO), Guarapuava, Brazil"
-    orcid: "https://orcid.org/0000-0002-0660-0264"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24574172"
+    description: "Data archive (Zenodo) needed to reproduce the results"
 keywords:
   - thermal inertia
   - land surface temperature
