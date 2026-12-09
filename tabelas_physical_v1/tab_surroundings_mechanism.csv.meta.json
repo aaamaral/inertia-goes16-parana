@@ -1,0 +1,15 @@
+{
+  "ci": "percentile bootstrap over cities",
+  "code_sha256": "d3ee429ae2f02b58f227de60508ca4ae18e75070c003b66cb4761fa53c5f87e7",
+  "command": "python scripts/surroundings_state_mechanism.py --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --table-dir tabelas_physical_v1 --out-dir tabelas_physical_v1",
+  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
+  "inference_unit": "city (45 paired cities); city-season = mean of city-months",
+  "n_resamples": 10000,
+  "outputs_sha256": {
+    "mechanism": "5342a26f897c905483835db379720d8898e662a71aad08781e0de1c61c54b872",
+    "state": "0c604b81fff541d1c75a435a758a0f8b21bc5b8f9a10672dabd020dc8b346fda"
+  },
+  "seed": 42,
+  "timestamp_utc": "2026-12-08T15:30:23.213567+00:00"
+}

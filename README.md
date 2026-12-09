@@ -1,12 +1,16 @@
-# Effective thermal inertia along the urban–surroundings gradient (GOES-16, Paraná, Brazil)
+# Effective thermal inertia contrast between cities and agricultural surroundings in the State of Paraná, Brazil: amplitude and phase of the GOES-16 diurnal cycle
 
 Code accompanying the article:
 
-> Amaral, A. A.; Andrade, A. R. *Effective thermal inertia along the urban–surroundings gradient: GOES-16 diurnal cycle and seasonal modulation by land use and crop stages in Paraná, Brazil* (working title). [JOURNAL, YEAR, DOI — to be filled on acceptance.]
+> Amaral, A. A.; Andrade, A. R. *Effective thermal inertia contrast between cities and agricultural surroundings in the State of Paraná, Brazil: amplitude and phase of the GOES-16 diurnal cycle* (working title). [JOURNAL, YEAR, DOI — to be filled on acceptance.]
 
-The pipeline fits the GOT01 diurnal temperature cycle model (Göttsche & Olesen, 2001) to the 24 monthly mean hourly values of GOES-16 ABI land surface temperature, per pixel and month, for 357 cities of Paraná (Oct 2021 – Dec 2024). It then applies the full Liu et al. (2015) / Xue & Cracknell (1995) phase-based inversion, with ABI albedo from the same pixel, to obtain an effective thermal inertia index *P* (TIU, J m⁻² K⁻¹ s⁻¹ᐟ²). The analysis compares urban and surrounding pixels by season and tests whether landscape composition and crop phenological stages add predictive skill beyond the calendar.
+The pipeline fits the GOT01 diurnal temperature cycle model (Göttsche & Olesen, 2001) to the 24 monthly mean hourly values of GOES-16 ABI land surface temperature, per pixel and month, for 357 cities of Paraná (Oct 2021 – Dec 2024). It then applies the full Liu et al. (2015) / Xue & Cracknell (1995) phase-based inversion, with ABI albedo from the same pixel, to obtain an effective thermal inertia index *P* (TIU, J m⁻² K⁻¹ s⁻¹ᐟ²). The analyses:
+- compare urban and surrounding pixels as a ratio within the same city and month, ln(P_urban/P_surroundings) (primary analysis);
+- decompose that ratio into amplitude (−ln ΔT), phase (ln|H|) and albedo terms;
+- relate the contrast to the spectral state of the surrounding cropland;
+- test whether surroundings variables add predictive skill beyond the calendar, both between cities and within each city.
 
-The data needed to reproduce every table and figure are archived separately on Zenodo: [doi:10.5281/zenodo.24574172](https://doi.org/10.5281/zenodo.24574172).
+The data needed to reproduce every table and figure are archived separately on Zenodo, version 1.1.0: [doi:10.5281/zenodo.24989580](https://doi.org/10.5281/zenodo.24989580) (all versions: [doi:10.5281/zenodo.24574171](https://doi.org/10.5281/zenodo.24574171)). The analysis code, without the figure scripts, is also archived on Zenodo: [doi:10.5281/zenodo.24989564](https://doi.org/10.5281/zenodo.24989564).
 
 ## Repository layout
 
@@ -59,9 +63,18 @@ All commands are run from the repository root. For safety, the inference scripts
 ```bash
 export D=dados/dataset_modelagem_physical_v1.parquet
 export M=tabelas_physical_v1/inversion_domain_manifest.csv
+export A=tabelas_physical_v1          # archived tables (frozen pairs are read from here)
 export T=repro/tabelas_physical_v1 && mkdir -p $T
 
-# 1. Paired urban–surroundings contrasts (frozen), then BCa bootstrap over cities and seasonal gate
+# 0. Primary analysis: relative contrast, estimators, variants, ln P decomposition, GEE,
+#    phase-term timing, surroundings state and within-city ablation
+python scripts/relative_contrasts.py --dataset $D --domain-manifest $M \n    --clearsky dados/era5_clearsky_tau_pixel_month.parquet --table-dir $T
+python scripts/relative_hierarchical.py --dataset $D --domain-manifest $M --out-dir $T
+python scripts/phase_term_timing.py --dataset $D --dtc dados/dtc_pixel_mes_physical_v1.parquet \n    --domain-manifest $M --out-dir $T
+python scripts/surroundings_state_mechanism.py --dataset $D --domain-manifest $M --table-dir $A --out-dir $T
+python scripts/within_city_prediction.py --dataset $D --domain-manifest $M --table-dir $A --out-dir $T
+
+# 1. Pre-specified absolute-scale contrasts (frozen pairs), BCa bootstrap over cities and seasonal gate
 python scripts/run_paired_contrasts.py --dataset $D --domain-manifest $M --table-dir $T --seed 42
 python scripts/run_paired_analysis.py --dataset $D --domain-manifest $M --table-dir $T --seed 42 --n-resamples 10000
 
@@ -94,12 +107,13 @@ python scripts/run_notebook.py nb_inercia_exploratoria_physical_v1
 python scripts/run_notebook.py nb_inercia_inferencial_physical_v1
 
 # 7. Figures
+python scripts/make_relative_figures.py --dataset $D --domain-manifest $M --table-dir tabelas_physical_v1 --fig-dir figs
 python scripts/make_paired_result_figures.py --table-dir tabelas_physical_v1 --fig-dir figs
 python scripts/make_regional_figs.py
 python scripts/make_study_area_fig.py
 ```
 
-**Expected agreement.** With the pinned environment, 17 of the 18 inference tables reproduce the archived ones exactly, up to floating-point round-off (relative difference ≤ 1e-12). The exception is `tab_contrast_ablation.csv`, the cross-validated XGBoost ablation. The archived table was produced on 2026-07-29 with an earlier numerical stack. Rerunning the same code (`code_sha256` in its sidecar) under `requirements.txt` changes the out-of-fold metrics in the second or third decimal: for example, the spatial ΔR² is +0.312 instead of +0.310, and the temporal ΔR² +0.507 instead of +0.514. The `PASS` decision of the pre-specified biophysical gate is the same in both runs, and so is every conclusion drawn from the table.
+**Expected agreement.** With the pinned environment, every inference table reproduces the archived one up to floating-point round-off, with one exception: `tab_contrast_ablation.csv`, the cross-validated XGBoost ablation. The archived table was produced on 2026-07-29 with an earlier numerical stack. Rerunning the same code (`code_sha256` in its sidecar) under `requirements.txt` changes the out-of-fold metrics in the second or third decimal: for example, the spatial ΔR² is +0.312 instead of +0.310, and the temporal ΔR² +0.507 instead of +0.514. The `PASS` decision of the pre-specified biophysical gate is the same in both runs, and so is every conclusion drawn from the table.
 
 `scripts/run_domain_audit.py` regenerates `inversion_domain_manifest.csv`. The analysis scripts check that manifest against a frozen SHA-256, so a rebuilt manifest must be byte-identical to the archived one.
 
@@ -133,4 +147,4 @@ Code: MIT (see `LICENSE`). Data on Zenodo: CC BY 4.0.
 
 ## How to cite
 
-See `CITATION.cff`. Please cite both the article and the Zenodo data record.
+See `CITATION.cff`. Please cite the article, the Zenodo software record and the Zenodo data record.

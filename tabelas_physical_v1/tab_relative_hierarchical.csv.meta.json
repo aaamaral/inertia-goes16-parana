@@ -1,0 +1,9 @@
+{
+  "code_sha256": "0c388869577cd9db8b04f7c0986c5729512e59dd5c652cacac232e941ed892aa",
+  "command": "python scripts/relative_hierarchical.py --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --out-dir tabelas_physical_v1",
+  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
+  "output_sha256": "139bf37779979e3d7533076ef611784dc96dd7e36cae7ab002d9863419b0d57d",
+  "scale": "ln P",
+  "timestamp_utc": "2026-12-08T15:08:49.713155+00:00"
+}

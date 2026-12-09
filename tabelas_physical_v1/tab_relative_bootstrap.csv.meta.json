@@ -1,0 +1,18 @@
+{
+  "clearsky_sha256": "18c3b1310d27727a7d654d94d17dd152cf505ed0ceeeff4ab42b152bbafec0c0",
+  "code_sha256": "403c2b7fca5581b2dee27c4839412443e4ddc528f3ef363daf68eb05b5cfccf2",
+  "command": "python scripts/relative_contrasts.py --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --clearsky dados/era5_clearsky_tau_pixel_month.parquet --table-dir tabelas_physical_v1",
+  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
+  "n_resamples": 10000,
+  "outputs_sha256": {
+    "decomposition": "6ace21a38890f2ee640ef8f19eaf76cf0af6ed3ff283287de29b16c3cfc2d7bd",
+    "difference": "4d92582819efa2351f1e8c3dab04c04ab6c41e80d392d94f67afa110ba50936e",
+    "seasonal": "e21cb6ded79ca65da6831c2b1004236890e1bc07f56c076544919968e3dd1dd8",
+    "sensitivity": "7cab529e09ef7a92d815e8264560b4240813e7ef207c82a74684146c02661008"
+  },
+  "primary_estimator": "primary_equal_city_mean",
+  "scale": "ln(P_urban / P_surroundings)",
+  "seed": 42,
+  "timestamp_utc": "2026-12-08T15:07:04.007129+00:00"
+}
