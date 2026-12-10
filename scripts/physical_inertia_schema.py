@@ -2,7 +2,8 @@
 
 from thermal_inertia import LIUXUE_OMEGA_D, S0, TAU
 
-FORMULA_VERSION = "liu2015_eq1_xue1995_eq44_v1"
+# v2 (2026-12-09): tempo contado a partir do meio-dia solar (Xue & Cracknell, 1995, Eqs. 6 e 19).
+FORMULA_VERSION = "liu2015_eq1_xue1995_eq44_v2_noon_origin"
 TIME_REFERENCE = "local_apparent_solar_time"
 
 PHYSICAL_OPERAND_COLS = [

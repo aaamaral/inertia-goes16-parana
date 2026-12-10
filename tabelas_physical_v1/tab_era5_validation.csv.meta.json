@@ -1,12 +1,12 @@
 {
-  "code_sha256": "4f456943432d09fb578eb342f9721325b85cb8452a3e6f93a3f12d9a44eac85e",
-  "command": "python scripts/validate_p_era5.py --dataset \"dados\\dataset_modelagem_physical_v1.parquet\" --domain-manifest \"tabelas_physical_v1\\inversion_domain_manifest.csv\" --table-dir \"tabelas_physical_v1\" --overwrite-physical-v1",
-  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "code_sha256": "d18bc3ca69df1df163740e694bb20ffa1fc056c7583b51a941bd67726c4683a9",
+  "command": "python scripts/validate_p_era5.py --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --table-dir tabelas_physical_v1 --overwrite-physical-v1",
+  "dataset_sha256": "e2ddb55f26010a5bc2366df280977400954b49e769d83d2cfdb1af85f7838ae5",
   "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
   "era5_sha256": "4b593f9c6f441670daa7a7570272b3566f17580d00700b9feaee9b2851929072",
   "evidence_type": "indirect_convergent",
-  "output_sha256": "16f215f586a920a7b1d756818d009bbd68d5e02b6ba7f2119b43b8c1000433b3",
-  "timestamp_utc": "2026-07-30T00:50:58.069989Z",
+  "output_sha256": "13adcab3d889579d0bd2e9a178f78c5164502b61ea9d2c28e774cda394389fdd",
+  "timestamp_utc": "2026-12-09T14:07:25.542487Z",
   "unit_aggregation": {
     "era5": "mean daily soil_water_layer1 per city-month",
     "global_temporal_season_dose": "city-month",

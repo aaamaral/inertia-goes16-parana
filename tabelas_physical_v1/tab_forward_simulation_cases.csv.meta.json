@@ -1,0 +1,6 @@
+{
+  "code_sha256": "070a966a3f1a9fc3aacaf5204d6b98cacd6d8121b4c76efe9a7e00127c4385ba",
+  "command": "python scripts/forward_simulation.py --out-dir tabelas_physical_v1 --n-pairs 300 --seed 42 --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --lonlat dados/pixel_lonlat.parquet",
+  "output_sha256": "033319b9cd60c234edaf098ea1739a32d2161a3d41d073d8bd02b98d401911e7",
+  "timestamp_utc": "2026-12-09T14:35:28.038232+00:00"
+}

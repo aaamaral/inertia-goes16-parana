@@ -1,10 +1,10 @@
 {
-  "command": "python scripts/run_domain_audit.py --dataset \"dados\\dataset_modelagem_physical_v1.parquet\" --out \"tabelas_physical_v1\\tab_inversion_domain.csv\"",
-  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "command": "python scripts/run_domain_audit.py --dataset dados/dataset_modelagem_physical_v1.parquet --out tabelas_physical_v1/tab_inversion_domain.csv",
+  "dataset_sha256": "e2ddb55f26010a5bc2366df280977400954b49e769d83d2cfdb1af85f7838ae5",
   "domain_gate": "PASS",
   "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
   "failure_pct": 0.3047840481184766,
   "output_sha256": "2e20161a58854a4beb1997eb3deae440aa031aefef344e12ad2d0538a92cbdb6",
   "seed": null,
-  "timestamp_utc": "2026-07-29T19:34:29.022328Z"
+  "timestamp_utc": "2026-12-09T14:03:40.269760Z"
 }

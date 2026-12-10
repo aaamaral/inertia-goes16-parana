@@ -1,10 +1,10 @@
 {
-  "command": "python scripts\\run_paired_analysis.py --dataset \"dados\\dataset_modelagem_physical_v1.parquet\" --domain-manifest \"tabelas_physical_v1\\inversion_domain_manifest.csv\" --table-dir \"tabelas_physical_v1\" --seed 42 --n-resamples 10000 --overwrite-physical-v1",
-  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "command": "python scripts/run_paired_analysis.py --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --table-dir tabelas_physical_v1 --seed 42 --n-resamples 10000 --overwrite-physical-v1",
+  "dataset_sha256": "e2ddb55f26010a5bc2366df280977400954b49e769d83d2cfdb1af85f7838ae5",
   "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
   "n_resamples": 10000,
-  "output_sha256": "b7a920372c2b38df8a1aa3aafde32a00eda74c6e2ebc61e66f60afa8a1aa0145",
-  "paired_contrasts_sha256": "e172c5d4b78aa506563861a87a42d4e8b9254f88f92369ae62d2a1d26b766d7c",
+  "output_sha256": "4c1a8fd5e9c1c2742614cb23313a89f85c0095b24c795dad488ebf457054608b",
+  "paired_contrasts_sha256": "859120fd5c4d7f2cf18f20e720df52fc75c1b680ac6e37e523f837c75a5e9bd1",
   "seed": 42,
-  "timestamp_utc": "2026-07-29T22:06:31.795458Z"
+  "timestamp_utc": "2026-12-09T14:03:49.783784Z"
 }

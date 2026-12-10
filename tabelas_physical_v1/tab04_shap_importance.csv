@@ -1,18 +1,18 @@
 feature,mean_abs_shap,label,rank
-month_cos,225.832,Month (cosine),1
-frac_agropecuaria,48.0071,Agriculture fraction (%),2
-month_sin,41.2489,Month (sine),3
-agri_pland_palhada,27.0016,Cropland: straw/residue (%),4
-agri_pland_maturacao,25.0901,Cropland: maturation (%),5
-frac_floresta,22.114,Forest fraction (%),6
-agri_pland_desenvolvimento,20.2328,Cropland: development (%),7
-frac_urbano,18.6349,Urban fraction (%),8
-cohesion_floresta,10.0215,Forest cohesion,9
-cohesion_agropecuaria,6.8706,Agriculture cohesion,10
-cohesion_urbano,5.94902,Urban cohesion,11
-pct_arenosa_media,5.83605,Sandy/medium soil (%),12
-frac_natural,4.3737,Other natural fraction (%),13
-optram,3.81866,OPTRAM soil moisture,14
-agri_pland_emergencia,3.5518,Cropland: emergence (%),15
-pct_argilosa,3.02903,Clayey soil (%),16
-agri_pland_solo_nu,0.246144,Cropland: bare soil (%),17
+month_cos,167.123,Month (cosine),1
+frac_agropecuaria,165.886,Agriculture fraction (%),2
+agri_pland_palhada,108.352,Cropland: straw/residue (%),3
+month_sin,77.5344,Month (sine),4
+agri_pland_desenvolvimento,70.885,Cropland: development (%),5
+agri_pland_maturacao,70.707,Cropland: maturation (%),6
+frac_urbano,60.0053,Urban fraction (%),7
+frac_floresta,54.3716,Forest fraction (%),8
+cohesion_urbano,28.5815,Urban cohesion,9
+cohesion_floresta,22.2224,Forest cohesion,10
+cohesion_agropecuaria,20.4118,Agriculture cohesion,11
+pct_arenosa_media,16.1763,Sandy/medium soil (%),12
+optram,12.6012,OPTRAM soil moisture,13
+agri_pland_emergencia,11.1457,Cropland: emergence (%),14
+frac_natural,11.0526,Other natural fraction (%),15
+pct_argilosa,8.02978,Clayey soil (%),16
+agri_pland_solo_nu,1.07972,Cropland: bare soil (%),17

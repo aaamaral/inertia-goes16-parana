@@ -1,15 +1,15 @@
 {
-  "code_sha256": "e3d4746cd7479ed76986519f32f9a3810683630c9235a41e0f53d153275382ac",
-  "difference_source_sha256": "8796b19639cc8b02944da6e372d6853f2f56e296f24670519c6308f387879a30",
+  "code_sha256": "dbb9786b4e5009a663b4ad9919c35d958466b3e40c572c96cb879aa46abfcb40",
+  "difference_source_sha256": "53fdd7660eae69ef1a13ebc26816eb7db32e0635b8417c20fc544ffc79c186fe",
   "estimator": "primary_equal_city_mean",
-  "output_sha256": "a8bc8fe722cdfb2fd80bf0904fc4fb1e422a387571cbfea3bab5e4b3c30dcf7e",
+  "output_sha256": "a6e27e6215c8a28b23b480ad2aec7a9373133044ed98a0b4e58ff75ad1fda229",
   "scenarios": [
     0.7,
     0.75,
     0.8
   ],
-  "seasonal_source_sha256": "b7a920372c2b38df8a1aa3aafde32a00eda74c6e2ebc61e66f60afa8a1aa0145",
+  "seasonal_source_sha256": "4c1a8fd5e9c1c2742614cb23313a89f85c0095b24c795dad488ebf457054608b",
   "tau0": 0.75,
-  "timestamp_utc": "2026-07-30T19:24:27.831483+00:00",
+  "timestamp_utc": "2026-12-09T14:11:59.626322+00:00",
   "unit": "J m-2 K-1 s-1/2"
 }

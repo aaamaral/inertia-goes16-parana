@@ -28,6 +28,7 @@ try:
     )
     from .thermal_inertia import (
         LIUXUE_OMEGA_D,
+        SOLAR_NOON_H,
         S0,
         thermal_inertia_liuxue,
     )
@@ -43,6 +44,7 @@ except ImportError:
     )
     from thermal_inertia import (
         LIUXUE_OMEGA_D,
+        SOLAR_NOON_H,
         S0,
         thermal_inertia_liuxue,
     )
@@ -178,7 +180,7 @@ SYNTHETIC_DOMAIN_PROBES = (
         "doy": 105,
         "albedo": 0.20,
         "delta_t": 10.0,
-        "t_max_solar": 0.0,
+        "t_max_solar": 12.0,  # meio-dia solar: b = 0
         "t_min_solar": 5.0,
     },
 )
@@ -337,7 +339,7 @@ def independent_liuxue_oracle(
             - math.cos(2.0 * phi) * math.sin(phi)
         )
     )
-    theta_max = omega_d * t_max_solar * 3600.0
+    theta_max = omega_d * (t_max_solar - SOLAR_NOON_H) * 3600.0  # origem no meio-dia (Xue & Cracknell, 1995)
     tangent = math.tan(theta_max)
     if abs(1.0 - tangent) < 1e-12:
         reason = "phase_singularity"
@@ -372,7 +374,7 @@ def independent_liuxue_oracle(
             "status": "out_of_domain",
             "domain_reason": "negative_phase_denominator",
         }
-    theta_min = omega_d * t_min_solar * 3600.0
+    theta_min = omega_d * (t_min_solar - SOLAR_NOON_H) * 3600.0
     harmonic = (
         a1
         * (
@@ -488,7 +490,7 @@ def _liuxue_arrays(
                 - np.cos(2.0 * phi) * np.sin(phi)
             )
         )
-        theta_max = omega_d * t_max_solar * 3600.0
+        theta_max = omega_d * (t_max_solar - SOLAR_NOON_H) * 3600.0  # origem no meio-dia (Xue & Cracknell, 1995)
         tangent = np.tan(theta_max)
         b = tangent / (1.0 - tangent)
         valid &= (
@@ -506,7 +508,7 @@ def _liuxue_arrays(
             2.0 + np.sqrt(2.0) / b + 1.0 / (2.0 * b**2)
         )
         valid &= (denominator1 > 0.0) & (denominator2 > 0.0)
-        theta_min = omega_d * t_min_solar * 3600.0
+        theta_min = omega_d * (t_min_solar - SOLAR_NOON_H) * 3600.0
         harmonic = (
             a1
             * (

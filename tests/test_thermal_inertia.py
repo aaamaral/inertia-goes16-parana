@@ -253,45 +253,70 @@ def test_thermal_inertia_guards():
     assert np.isnan(thermal_inertia(0.15, 10.0, np.nan))
 
 
-def test_thermal_inertia_liuxue_matches_independent_reference():
-    """Caso calculado diretamente das Eqs. 1--9 de Liu et al. (2015)."""
-    p = thermal_inertia_liuxue(
-        albedo=0.20,
-        delta_t=15.0,
-        t_max_solar=14.0,
-        t_min_solar=6.0,
-        lat_deg=-23.42,
-        doy=15,
-    )
-    assert p == pytest.approx(2270.414070088416, rel=1e-12)
+def _xue_reference(albedo, delta_t, tau_max_h, tau_min_h, lat_deg, doy,
+                   transmittance=0.75, solar_constant=1367.0, omega=7.272e-5):
+    """Xue & Cracknell (1995), Eqs. 9-12, 21-22 e 44, com o tempo contado a
+    partir do MEIO-DIA SOLAR (Eq. 6: cos Z = sin δ sin λ + cos δ cos λ cos ωt).
+
+    Implementação independente: ``tau_*`` são atrasos em relação ao meio-dia.
+    """
+    g = 2.0 * np.pi * (doy - 1.0) / 365.25
+    dec = (0.006918 - 0.399912 * np.cos(g) + 0.070257 * np.sin(g)
+           - 0.006758 * np.cos(2 * g) + 0.000907 * np.sin(2 * g)
+           - 0.002697 * np.cos(3 * g) + 0.001480 * np.sin(3 * g))
+    lat = np.radians(lat_deg)
+    psi = np.arccos(np.tan(dec) * np.tan(lat))
+    a1 = (2 / np.pi) * np.sin(dec) * np.sin(lat) * np.sin(psi) + (
+        np.cos(dec) * np.cos(lat) * (np.sin(2 * psi) + 2 * psi) / (2 * np.pi))
+    a2 = np.sin(dec) * np.sin(lat) * np.sin(2 * psi) / np.pi + (
+        2 * np.cos(dec) * np.cos(lat) / (3 * np.pi)
+        * (2 * np.sin(2 * psi) * np.cos(psi) - np.cos(2 * psi) * np.sin(psi)))
+    x_max, x_min = omega * tau_max_h * 3600.0, omega * tau_min_h * 3600.0
+    b = np.tan(x_max) / (1 - np.tan(x_max))
+    d1 = np.arctan(b / (1 + b))
+    d2 = np.arctan(b * np.sqrt(2) / (1 + b * np.sqrt(2)))
+    h = (a1 * (np.cos(x_min - d1) - np.cos(x_max - d1)) / np.sqrt(1 + 1 / b + 1 / (2 * b * b))
+         + a2 * (np.cos(2 * x_min - d2) - np.cos(2 * x_max - d2))
+         / np.sqrt(2 + np.sqrt(2) / b + 1 / (2 * b * b)))
+    return (1 - albedo) * solar_constant * transmittance / (delta_t * np.sqrt(omega)) * abs(h)
 
 
-def test_thermal_inertia_liuxue_is_phase_sensitive():
-    common = dict(
-        albedo=0.20,
-        delta_t=15.0,
-        t_min_solar=6.0,
-        lat_deg=-23.42,
-        doy=15,
-    )
-    assert thermal_inertia_liuxue(
-        t_max_solar=13.0, **common
-    ) == pytest.approx(712.443865202195, rel=1e-12)
-    assert thermal_inertia_liuxue(
-        t_max_solar=14.0, **common
-    ) == pytest.approx(2270.414070088416, rel=1e-12)
+@pytest.mark.parametrize("t_max, t_min, doy", [(14.0, 6.0, 15), (13.0, 6.0, 15),
+                                               (12.5, 7.0, 196), (13.1, 6.7, 196)])
+def test_thermal_inertia_liuxue_matches_noon_origin_reference(t_max, t_min, doy):
+    """Horas solares desde a meia-noite entram como atraso desde o meio-dia."""
+    p = thermal_inertia_liuxue(albedo=0.20, delta_t=15.0, t_max_solar=t_max,
+                               t_min_solar=t_min, lat_deg=-23.42, doy=doy)
+    ref = _xue_reference(0.20, 15.0, t_max - 12.0, t_min - 12.0, -23.42, doy)
+    assert p == pytest.approx(ref, rel=1e-12)
+
+
+def test_phase_relation_of_xue_eq19_holds_at_the_maximum():
+    """Eq. 19: ω t_max = δ1, só verdadeira com t contado do meio-dia."""
+    omega = 7.272e-5
+    for tau in (0.5, 1.0, 1.5, 2.0):
+        x = omega * tau * 3600.0
+        b = np.tan(x) / (1 - np.tan(x))
+        assert np.arctan(b / (1 + b)) == pytest.approx(x, rel=1e-12)
+
+
+@pytest.mark.parametrize("doy", [135, 166, 196, 227])
+def test_thermal_inertia_liuxue_has_no_winter_zero_in_observed_range(doy):
+    """Com a origem correta, P cresce com o atraso da máxima em todo o inverno."""
+    hours = np.arange(12.3, 14.0, 0.01)
+    p = np.array([thermal_inertia_liuxue(albedo=0.20, delta_t=15.0, t_max_solar=t,
+                                         t_min_solar=6.7, lat_deg=-24.95, doy=doy)
+                  for t in hours])
+    assert np.all(np.isfinite(p))
+    assert np.all(np.diff(p) > 0)
 
 
 def test_thermal_inertia_liuxue_uses_positive_dtr_convention():
     """DTR é Tmax-Tmin; o termo harmônico deve ter a mesma orientação."""
-    assert thermal_inertia_liuxue(
-        albedo=0.20,
-        delta_t=20.0,
-        t_max_solar=12.5,
-        t_min_solar=7.0,
-        lat_deg=-23.42,
-        doy=196,
-    ) == pytest.approx(72.59616746910883, rel=1e-12)
+    p = thermal_inertia_liuxue(albedo=0.20, delta_t=20.0, t_max_solar=12.5,
+                               t_min_solar=7.0, lat_deg=-23.42, doy=196)
+    assert p > 0.0
+    assert p == pytest.approx(_xue_reference(0.20, 20.0, 0.5, -5.0, -23.42, 196), rel=1e-12)
 
 
 @pytest.mark.parametrize(

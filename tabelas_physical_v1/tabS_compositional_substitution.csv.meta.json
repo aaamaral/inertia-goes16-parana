@@ -1,7 +1,7 @@
 {
   "closure": "sum_to_one",
-  "code_sha256": "06b5e97d5664e99e759932b3f2fa7d72a65346a5a8d365ba577e62846d50b399",
-  "command": "python scripts/run_compositional_contrasts.py --dataset \"dados\\dataset_modelagem_physical_v1.parquet\" --domain-manifest \"tabelas_physical_v1\\inversion_domain_manifest.csv\" --table-dir \"tabelas_physical_v1\" --overwrite-physical-v1",
+  "code_sha256": "f2c3b924872fd964d9cddb4109d5312518ec37bf90e0a0c42b83a20fd20236af",
+  "command": "python scripts/run_compositional_contrasts.py --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --table-dir tabelas_physical_v1 --overwrite-physical-v1",
   "composition_parts": [
     "urbano",
     "floresta",
@@ -9,13 +9,13 @@
     "agua",
     "outros"
   ],
-  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "dataset_sha256": "e2ddb55f26010a5bc2366df280977400954b49e769d83d2cfdb1af85f7838ae5",
   "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
   "evidence_type_water": "indirect_convergent",
   "inference": "ILR OLS with city-clustered covariance",
-  "output_sha256": "b18a99b91616fcbdc6e8bc093860afff0385cc7ea9dc0f6c429b89eb402ac568",
+  "output_sha256": "89e460842a45bbb42fde21601fcf1e90067e80b2469bc20b4c389a0277b16ad8",
   "substitution_pp": 10.0,
-  "timestamp_utc": "2026-07-30T00:53:31.114511Z",
+  "timestamp_utc": "2026-12-09T14:08:22.094980Z",
   "water_bin_definition": "[0,1), [1,5), [5,15), [15,30), [30,50], (50,100]",
   "water_bin_version": "water_fraction_bins_v1",
   "zero_replacement_fraction": 0.001,

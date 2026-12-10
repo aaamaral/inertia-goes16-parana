@@ -1,19 +1,19 @@
 {
   "albedo_recalculated": false,
-  "baseline_paired_contrasts_sha256": "e172c5d4b78aa506563861a87a42d4e8b9254f88f92369ae62d2a1d26b766d7c",
-  "command": "python scripts/run_albedo_routine_sensitivity.py --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --baseline-paired-contrasts tabelas_physical_v1/tab_primary_paired_contrasts.csv --output tabelas_physical_v1/tab_albedo_routine_fraction_sensitivity.csv --seed 42 --n-resamples 10000",
-  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "baseline_paired_contrasts_sha256": "859120fd5c4d7f2cf18f20e720df52fc75c1b680ac6e37e523f837c75a5e9bd1",
+  "command": "python scripts/run_albedo_routine_sensitivity.py --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --baseline-paired-contrasts tabelas_physical_v1/tab_primary_paired_contrasts.csv --output tabelas_physical_v1/tab_albedo_routine_fraction_sensitivity.csv --seed 42 --n-resamples 10000 --overwrite-physical-v1",
+  "dataset_sha256": "e2ddb55f26010a5bc2366df280977400954b49e769d83d2cfdb1af85f7838ae5",
   "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
   "n_resamples": 10000,
-  "output_sha256": "35689afc807153c6a9e9d8f5020c1c6a927581266efd6559576ee4ff6bbdad18",
+  "output_sha256": "540334fa48e0f87c7a5cb6f810349b37f02f37516453c57562ef9d88a26bab00",
   "scenario_contrasts_sha256": {
-    "baseline": "e172c5d4b78aa506563861a87a42d4e8b9254f88f92369ae62d2a1d26b766d7c",
-    "routine_eq_100": "3c6cd0b81919ccbbccfa0496995fa5452d844cd6a2344cd10a21ba1292a68703",
-    "routine_ge_050": "d5569fed9f95903e5aad404c0e8fbebe375d0198d09876ae0a12d2d6ae60e3d3",
-    "routine_ge_075": "7b3d00391e28e938ec8c7bdf624d1d1cbc4c0b5f3fa7c8b87b97132efd1cdfb1",
-    "routine_ge_090": "309ace22fa16b99dec04df51ecf5d101663618c72dece000c22292726edacf19"
+    "baseline": "859120fd5c4d7f2cf18f20e720df52fc75c1b680ac6e37e523f837c75a5e9bd1",
+    "routine_eq_100": "20a0afeb1180670998131b55efd287af11efa0ccd824349caaeaf80a12ab5541",
+    "routine_ge_050": "e1a5b14b3279cf7027cffed77d8ec4ced2403cffd3749766929e1dcab03eb292",
+    "routine_ge_075": "bf428508e933fe2c3e50f7038a9feb993c64b26c32017df0775c6bbd6e9efb70",
+    "routine_ge_090": "34152ff836058a45c9e2bf031bf7fd20f1bdc4fe8daad6d7b452b2cec3ce2168"
   },
   "script_sha256": "725a294a1df39af22fbf1fd5c2e4e2a48fadd2c7f5417ebe1fe20ddb705e77d4",
   "seed": 42,
-  "timestamp_utc": "2026-07-30T21:24:45.661400Z"
+  "timestamp_utc": "2026-12-09T14:11:52.313087Z"
 }

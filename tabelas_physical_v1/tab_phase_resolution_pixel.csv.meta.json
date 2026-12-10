@@ -1,0 +1,11 @@
+{
+  "code_sha256": "070a966a3f1a9fc3aacaf5204d6b98cacd6d8121b4c76efe9a7e00127c4385ba",
+  "command": "python scripts/phase_resolution.py --dataset dados/dataset_modelagem_physical_v1.parquet --dtc dados/dtc_pixel_mes_physical_v1.parquet --hourly \"banco/tematico/goes_lst_hourly.parquet\" --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --timing tabelas_physical_v1/tab_phase_timing.csv --out-dir tabelas_physical_v1 --n-sim 1500 --n-rep 2000 --seed 42",
+  "dataset_sha256": "e2ddb55f26010a5bc2366df280977400954b49e769d83d2cfdb1af85f7838ae5",
+  "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
+  "dtc_sha256": "ea3b7cd1bde41b0762305737ae5f2ffaf6275442014642a350444e636ba23ee6",
+  "hourly_sha256": "243884e989de087f71f64796ec570966ed74e407629cf67bbec59acb569ead9c",
+  "output_sha256": "19f7430d6cf4ec15a784399fec6fa2a3618fc0051e3769c7f19d4c41161a2079",
+  "timestamp_utc": "2026-12-09T14:33:22.585703+00:00",
+  "timing_sha256": "2e97ff4f32b2c1a7bcb5d814faef5e0cb6588c40bb12d83972be2a3b22f1dc73"
+}

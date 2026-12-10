@@ -1,11 +1,11 @@
 {
   "city_level_aggregation": true,
   "command": "python scripts/run_city_representativeness.py --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --output tabelas_physical_v1/tab_city_representativeness.csv --overwrite-physical-v1",
-  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "dataset_sha256": "e2ddb55f26010a5bc2366df280977400954b49e769d83d2cfdb1af85f7838ae5",
   "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
   "output_sha256": "142c149492b32564767f3f441ec9e3289e752c5f837d7c69fd071e00699496ce",
   "response_variables_used": [],
   "script_sha256": "d108fe0cfc175b2939a00c042031fe07083853dce47170c0af6886aa666c65dc",
-  "timestamp_utc": "2026-07-31T20:05:24.924754Z",
+  "timestamp_utc": "2026-12-09T14:11:56.054799Z",
   "uses_external_enrichment": false
 }

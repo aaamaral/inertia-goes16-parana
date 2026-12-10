@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article, the Zenodo software record and the Zenodo data record."
-title: "Effective thermal inertia contrast between cities and agricultural surroundings in the State of Paraná, Brazil: amplitude and phase of the GOES-16 diurnal cycle: analysis code"
+title: "Effective thermal inertia contrast between cities and agricultural surroundings in the State of Paraná, Brazil, from the GOES-16 diurnal cycle: analysis code"
 type: software
 license: MIT
 repository-code: "https://github.com/aaamaral/inertia-goes16-parana"
-version: "1.1.0"
-date-released: "2026-12-08"
+version: "1.2.0"
+date-released: "2026-12-09"
 authors:
   - family-names: "Amaral"
     given-names: "Adriano Araújo do"
@@ -13,11 +13,11 @@ authors:
     orcid: "https://orcid.org/0009-0001-9427-447X"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24989564"
+    value: "10.5281/zenodo.25014094"
     description: "Analysis code archived on Zenodo (without figure scripts)"
   - type: doi
-    value: "10.5281/zenodo.24989580"
-    description: "Data archive (Zenodo, version 1.1.0) needed to reproduce the results"
+    value: "10.5281/zenodo.25014097"
+    description: "Data archive (Zenodo, version 1.2.0) needed to reproduce the results"
 keywords:
   - thermal inertia
   - land surface temperature

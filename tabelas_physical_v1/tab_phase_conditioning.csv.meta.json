@@ -1,0 +1,9 @@
+{
+  "code_sha256": "070a966a3f1a9fc3aacaf5204d6b98cacd6d8121b4c76efe9a7e00127c4385ba",
+  "command": "python scripts/forward_simulation.py --out-dir tabelas_physical_v1 --n-pairs 300 --seed 42 --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --lonlat dados/pixel_lonlat.parquet",
+  "dataset_sha256": "e2ddb55f26010a5bc2366df280977400954b49e769d83d2cfdb1af85f7838ae5",
+  "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
+  "lonlat_sha256": "e5a1701cf2521246eb937201ef4a2890638e2da1c9139eb666f10290b82163cc",
+  "output_sha256": "82bdd2dc0203864c07db03c6c19ddc1addda89908acefb36a0fc39f503e97a64",
+  "timestamp_utc": "2026-12-09T14:35:57.270461+00:00"
+}

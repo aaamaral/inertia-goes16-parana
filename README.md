@@ -1,8 +1,8 @@
-# Effective thermal inertia contrast between cities and agricultural surroundings in the State of Paraná, Brazil: amplitude and phase of the GOES-16 diurnal cycle
+# Effective thermal inertia contrast between cities and agricultural surroundings in the State of Paraná, Brazil, from the GOES-16 diurnal cycle
 
 Code accompanying the article:
 
-> Amaral, A. A.; Andrade, A. R. *Effective thermal inertia contrast between cities and agricultural surroundings in the State of Paraná, Brazil: amplitude and phase of the GOES-16 diurnal cycle* (working title). [JOURNAL, YEAR, DOI — to be filled on acceptance.]
+> Amaral, A. A.; Andrade, A. R. *Effective thermal inertia contrast between cities and agricultural surroundings in the State of Paraná, Brazil, from the GOES-16 diurnal cycle* (working title). [JOURNAL, YEAR, DOI — to be filled on acceptance.]
 
 The pipeline fits the GOT01 diurnal temperature cycle model (Göttsche & Olesen, 2001) to the 24 monthly mean hourly values of GOES-16 ABI land surface temperature, per pixel and month, for 357 cities of Paraná (Oct 2021 – Dec 2024). It then applies the full Liu et al. (2015) / Xue & Cracknell (1995) phase-based inversion, with ABI albedo from the same pixel, to obtain an effective thermal inertia index *P* (TIU, J m⁻² K⁻¹ s⁻¹ᐟ²). The analyses:
 - compare urban and surrounding pixels as a ratio within the same city and month, ln(P_urban/P_surroundings) (primary analysis);
@@ -10,7 +10,9 @@ The pipeline fits the GOT01 diurnal temperature cycle model (Göttsche & Olesen,
 - relate the contrast to the spectral state of the surrounding cropland;
 - test whether surroundings variables add predictive skill beyond the calendar, both between cities and within each city.
 
-The data needed to reproduce every table and figure are archived separately on Zenodo, version 1.1.0: [doi:10.5281/zenodo.24989580](https://doi.org/10.5281/zenodo.24989580) (all versions: [doi:10.5281/zenodo.24574171](https://doi.org/10.5281/zenodo.24574171)). The analysis code, without the figure scripts, is also archived on Zenodo: [doi:10.5281/zenodo.24989564](https://doi.org/10.5281/zenodo.24989564).
+The data needed to reproduce every table and figure are archived separately on Zenodo, version 1.2.0: [doi:10.5281/zenodo.25014097](https://doi.org/10.5281/zenodo.25014097) (all versions: [doi:10.5281/zenodo.24574171](https://doi.org/10.5281/zenodo.24574171)). The analysis code, without the figure scripts, is also archived on Zenodo: [doi:10.5281/zenodo.25014094](https://doi.org/10.5281/zenodo.25014094).
+
+**Correction in this version.** Versions up to code 1.0.0 / data 1.1.0 evaluated the phase function of the Liu et al. (2015) / Xue & Cracknell (1995) inversion with time counted from local solar midnight. In Xue & Cracknell (1995, Eqs. 6 and 19) time is counted from local solar noon. Counting from midnight flips the sign of the first-order term (ω·12 h = π) but not of the second-order term, which created a spurious zero of |H| for winter maxima and an artificial seasonal fall of *P*. `thermal_inertia_liuxue` now converts solar hours to lags from solar noon (`formula_version = liu2015_eq1_xue1995_eq44_v2_noon_origin`). The GOT01 fits and all stored operands are unchanged; *P* and every table that depends on it were recomputed (`scripts/patch_noon_origin.py`).
 
 ## Repository layout
 

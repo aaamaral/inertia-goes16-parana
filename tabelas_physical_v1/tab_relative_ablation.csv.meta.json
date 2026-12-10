@@ -1,13 +1,13 @@
 {
   "code_sha256": "9441ca48f8a46feaf331b5e173b86ebe2fb27ea11c0b9ce59b67e81baa786c14",
   "command": "python scripts/within_city_prediction.py --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --table-dir tabelas_physical_v1 --out-dir tabelas_physical_v1",
-  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "dataset_sha256": "e2ddb55f26010a5bc2366df280977400954b49e769d83d2cfdb1af85f7838ae5",
   "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
   "n_resamples": 10000,
-  "output_sha256": "20052ce6e081dc0693280132f8a8012b095bbc3a5a7c7faa40a374169be35cd3",
+  "output_sha256": "22dbd6e743f97429cf83a39ff0bd9dd0e08ffdb66db0cbc2024f5d434b981528",
   "response": "ln(P_urban / P_surroundings); within = city-mean removed",
   "seed": 42,
-  "timestamp_utc": "2026-12-08T15:15:23.742323+00:00",
+  "timestamp_utc": "2026-12-09T14:19:31.318015+00:00",
   "within_columns": [
     "frac_agropecuaria",
     "frac_floresta",

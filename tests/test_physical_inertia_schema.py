@@ -13,7 +13,7 @@ from physical_inertia_schema import (  # noqa: E402
 
 
 def test_physical_schema_is_traceable_and_versioned():
-    assert FORMULA_VERSION == "liu2015_eq1_xue1995_eq44_v1"
+    assert FORMULA_VERSION == "liu2015_eq1_xue1995_eq44_v2_noon_origin"
     assert TIME_REFERENCE == "local_apparent_solar_time"
     assert len(PHYSICAL_REQUIRED_COLS) == len(set(PHYSICAL_REQUIRED_COLS))
     assert {

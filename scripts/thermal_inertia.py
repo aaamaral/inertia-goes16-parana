@@ -49,6 +49,7 @@ S0 = 1367.0          # constante solar (W/m^2)
 TAU = 0.75           # transmitância atmosférica global de céu claro (assunção)
 OMEGA_D = 2.0 * np.pi / 86400.0   # frequência angular diurna (rad/s)
 LIUXUE_OMEGA_D = 7.272e-5         # Liu et al. (2015), Eq. 1 (rad/s)
+SOLAR_NOON_H = 12.0               # origem do tempo em Xue & Cracknell (1995)
 
 
 # ---------------------------------------------------------------------------
@@ -281,8 +282,17 @@ def thermal_inertia_liuxue(
 ) -> float:
     """Inércia térmica pelas Eqs. 1--9 de Liu et al. (2015).
 
-    Os horários são horas solares locais dos extremos que definem ``delta_t``.
-    A saída é dada em J m^-2 K^-1 s^-1/2 (TIU).
+    Os horários são horas solares locais (desde a meia-noite) dos extremos que
+    definem ``delta_t``. A saída é dada em J m^-2 K^-1 s^-1/2 (TIU).
+
+    ORIGEM DO TEMPO: na derivação de Xue & Cracknell (1995), de onde vem a
+    Eq. 1 de Liu et al., o tempo é contado a partir do MEIO-DIA SOLAR (Eq. 6:
+    cos Z = sin δ sin λ + cos δ cos λ cos ωt; Eq. 19: ω t_max = δ1, ângulo em
+    (0, π/4)). As horas recebidas são, por isso, convertidas em atraso desde o
+    meio-dia antes de entrar nos cossenos. Contadas desde a meia-noite, elas
+    trocam o sinal do termo de primeira ordem (ω·12 h = π) e não o do segundo,
+    o que cria um zero espúrio de |H| para máximas entre 12,3 e 13,4 h no
+    inverno do Paraná e uma queda sazonal artificial de P.
     """
     values = (
         albedo, delta_t, t_max_solar, t_min_solar, lat_deg,
@@ -332,7 +342,7 @@ def thermal_inertia_liuxue(
         )
     )
 
-    theta_max = omega_d * t_max_solar * 3600.0
+    theta_max = omega_d * (t_max_solar - SOLAR_NOON_H) * 3600.0
     tan_theta = np.tan(theta_max)
     if abs(1.0 - tan_theta) < 1e-12:
         return float("nan")
@@ -344,7 +354,7 @@ def thermal_inertia_liuxue(
         return float("nan")
     delta2 = np.arctan(b * np.sqrt(2.0) / (1.0 + b * np.sqrt(2.0)))
 
-    theta_min = omega_d * t_min_solar * 3600.0
+    theta_min = omega_d * (t_min_solar - SOLAR_NOON_H) * 3600.0
     den1_sq = 1.0 + 1.0 / b + 1.0 / (2.0 * b ** 2)
     den2_sq = 2.0 + np.sqrt(2.0) / b + 1.0 / (2.0 * b ** 2)
     if den1_sq <= 0.0 or den2_sq <= 0.0:

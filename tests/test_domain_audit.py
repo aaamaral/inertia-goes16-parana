@@ -183,7 +183,7 @@ def test_active_diagnostics_override_previous_and_previous_is_albedo_fallback():
 
 def test_classification_is_mutually_exclusive_and_p_below_100_is_valid():
     omega = 7.272e-5
-    singular_hour = (np.pi / 4.0) / (omega * 3600.0)
+    singular_hour = 12.0 + (np.pi / 4.0) / (omega * 3600.0)  # tan θ = 1, θ contado do meio-dia
     rows = [
         _row(city_id=1),
         _row(

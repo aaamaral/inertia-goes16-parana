@@ -1,9 +1,9 @@
 {
   "code_sha256": "02069d3d647f9c48f9b4620fd20a2fd66a21a19d9559874bf838393c33f23456",
   "command": "python scripts/phase_term_timing.py --dataset dados/dataset_modelagem_physical_v1.parquet --dtc dados/dtc_pixel_mes_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --out-dir tabelas_physical_v1",
-  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "dataset_sha256": "e2ddb55f26010a5bc2366df280977400954b49e769d83d2cfdb1af85f7838ae5",
   "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
-  "dtc_sha256": "8d432057ad9655bd21c5b608aed187e8b88557e9b0af8afed7190fb73e6d8b94",
-  "output_sha256": "f4e734392d98a48c9eb6f38f1183d47accb1a4bca0c5d4cd2ac25aa4f55251e9",
-  "timestamp_utc": "2026-12-08T15:38:29.195599+00:00"
+  "dtc_sha256": "ea3b7cd1bde41b0762305737ae5f2ffaf6275442014642a350444e636ba23ee6",
+  "output_sha256": "2e97ff4f32b2c1a7bcb5d814faef5e0cb6588c40bb12d83972be2a3b22f1dc73",
+  "timestamp_utc": "2026-12-09T14:23:55.262459+00:00"
 }

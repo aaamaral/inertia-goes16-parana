@@ -1,7 +1,7 @@
 {
-  "code_sha256": "454b20c5ed0e093a43c5585e93a6d6310f95d48dbb12ffa37167abc2c55223d4",
-  "command": "python scripts/run_contrast_prediction.py --dataset \"dados\\dataset_modelagem_physical_v1.parquet\" --domain-manifest \"tabelas_physical_v1\\inversion_domain_manifest.csv\" --table-dir \"tabelas_physical_v1\" --seed 42 --overwrite-physical-v1",
-  "dataset_sha256": "623d254d9074695b7fb402f6487b6facc54d4c0af100f10604c3928ab718ff78",
+  "code_sha256": "22346d040b45c574d59ded4c5f3db0c9cd939d914a6ac96b6385146051ead860",
+  "command": "python scripts/run_contrast_prediction.py --dataset dados/dataset_modelagem_physical_v1.parquet --domain-manifest tabelas_physical_v1/inversion_domain_manifest.csv --table-dir tabelas_physical_v1 --seed 42 --overwrite-physical-v1",
+  "dataset_sha256": "e2ddb55f26010a5bc2366df280977400954b49e769d83d2cfdb1af85f7838ae5",
   "domain_manifest_sha256": "5be40531168945e1c527cc97becc2de1e27b4e3b1c402f779cb21d867457d0ce",
   "gate_reasons": "all_pass",
   "gate_status": "PASS",
@@ -146,9 +146,9 @@
     }
   },
   "n_resamples": 10000,
-  "output_sha256": "c8a3e657170add753327e747302509e1f5b7c2be3586b47c240c814fe5069680",
+  "output_sha256": "a954cfaeb468c599cae774ed67dd9c89a44e9c55af031463cfe9a640dd17ba9b",
   "paired_analysis_seed": 42,
-  "paired_contrasts_sha256": "e172c5d4b78aa506563861a87a42d4e8b9254f88f92369ae62d2a1d26b766d7c",
+  "paired_contrasts_sha256": "859120fd5c4d7f2cf18f20e720df52fc75c1b680ac6e37e523f837c75a5e9bd1",
   "seed": 42,
-  "timestamp_utc": "2026-07-29T23:51:53.225596Z"
+  "timestamp_utc": "2026-12-09T14:07:19.675399Z"
 }

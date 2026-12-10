@@ -108,7 +108,8 @@ def _true_array(series: pd.Series) -> np.ndarray:
 def _phase_singularity(frame: pd.DataFrame) -> pd.Series:
     omega = _numeric_array(frame["omega0"])
     t_max = _numeric_array(frame["t_max_solar"])
-    theta = omega * t_max * 3600.0
+    # origem no meio-dia solar (Xue & Cracknell, 1995); tan tem período π, logo b não muda
+    theta = omega * (t_max - 12.0) * 3600.0
     tan_theta = np.tan(theta)
     with np.errstate(divide="ignore", invalid="ignore"):
         b = tan_theta / (1.0 - tan_theta)
